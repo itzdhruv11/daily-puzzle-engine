@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  
+}
+
+model DailyScore {
+  id        String   @id @default(cuid())
+  userId    String
+  date      String
+  score     Int
+  timeTaken Int
+  createdAt DateTime @default(now())
+
+  @@unique([userId, date])
+}
